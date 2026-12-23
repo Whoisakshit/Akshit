@@ -41,9 +41,11 @@ export function ExperienceSection() {
         </div>
       </Reveal>
 
+      {/* Desktop 2-column split: Experience Accordion + Verified Credentials */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.55fr_1fr] lg:items-start">
       {/* Accordion Rows */}
       <Reveal delay={0.05}>
-        <div className="overflow-hidden rounded-xl border" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+        <div className="overflow-hidden rounded-xl border backdrop-blur-md" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
           {EXPERIENCE_ITEMS.map((item, idx) => {
             const isOpen = openId === item.id
             return (
@@ -172,11 +174,11 @@ export function ExperienceSection() {
 
       {/* Verified Certifications & Achievements */}
       <Reveal delay={0.1}>
-        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
           {PROFILE.certifications.map((cert, i) => (
             <div
               key={cert.title}
-              className="group relative overflow-hidden rounded-xl border p-4 transition-colors hover:border-[var(--accent)]"
+              className="group relative overflow-hidden rounded-xl border p-4 backdrop-blur-md transition-colors hover:border-[var(--accent)]"
               style={{
                 borderColor: 'var(--border)',
                 backgroundColor: 'var(--surface)',
@@ -223,6 +225,7 @@ export function ExperienceSection() {
           ))}
         </div>
       </Reveal>
+      </div>
     </section>
   )
 }

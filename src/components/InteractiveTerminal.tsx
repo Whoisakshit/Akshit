@@ -319,7 +319,7 @@ export function InteractiveTerminal({
   }
 
   return (
-    <section id="terminal" className="full-bleed-rule scroll-mt-14 px-5 py-14 sm:px-8">
+    <section id="terminal" className="scroll-mt-16 px-5 py-8 sm:px-8 xl:px-0">
       <Reveal>
         <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>

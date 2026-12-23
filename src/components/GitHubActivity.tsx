@@ -237,7 +237,7 @@ export function GitHubActivity() {
 
         {/* Heatmap Container */}
         <div
-          className="rounded-xl border p-4 sm:p-5"
+          className="rounded-xl border p-4 backdrop-blur-md sm:p-5"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono-code text-[11px]">

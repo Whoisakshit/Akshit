@@ -217,10 +217,10 @@ export function AuralisLabWidget() {
   }, [mode, signal, playing])
 
   return (
-    <section className="full-bleed-rule px-5 py-14 sm:px-8">
+    <section className="px-5 py-8 sm:px-8 xl:px-0">
       <Reveal>
         <div
-          className="overflow-hidden rounded-2xl border p-5 sm:p-6"
+          className="overflow-hidden rounded-2xl border p-5 backdrop-blur-md sm:p-6"
           style={{
             borderColor: 'var(--border-strong)',
             backgroundColor: 'var(--surface)',

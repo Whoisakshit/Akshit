@@ -184,7 +184,7 @@ export function TypingPlayground() {
             className="overflow-hidden"
           >
             <div
-              className="mt-5 rounded-2xl border p-4 sm:p-6"
+              className="mt-5 rounded-2xl border p-4 backdrop-blur-md sm:p-6"
               style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--surface)' }}
             >
               {/* Toolbar */}

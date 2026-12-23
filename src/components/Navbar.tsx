@@ -67,7 +67,7 @@ export function Navbar({
         borderColor: 'var(--border)',
       }}
     >
-      <div className="mx-auto flex h-13 max-w-[880px] items-center justify-between border-x px-4 sm:px-6" style={{ borderColor: 'var(--border)' }}>
+      <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">
         {/* Left: Monogram logo */}
         <button
           onClick={() => onNavigate('/')}

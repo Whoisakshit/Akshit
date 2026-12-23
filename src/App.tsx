@@ -17,6 +17,7 @@ import {
 import { PROFILE, PROJECTS, ProjectItem } from './data/profile'
 import { useRoute } from './lib/router'
 import { Navbar } from './components/Navbar'
+import { BackgroundAnimation } from './components/BackgroundAnimation'
 import { HeroBanner } from './components/HeroBanner'
 import { ExperienceSection } from './components/ExperienceSection'
 import { ProjectsSection } from './components/ProjectsSection'
@@ -208,19 +209,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip" style={{ backgroundColor: 'var(--bg)' }}>
-        {/* Ambient Background Glow */}
-        <div
-          className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] opacity-40"
-          style={{
-            background:
-              theme === 'dark'
-                ? 'radial-gradient(ellipse 65% 55% at 50% -10%, rgba(155,92,255,0.22), transparent), radial-gradient(ellipse 40% 40% at 80% 10%, rgba(0,217,255,0.12), transparent)'
-                : 'radial-gradient(ellipse 65% 55% at 50% -10%, rgba(124,58,237,0.14), transparent)',
-          }}
-        />
-        <div className="gutter-pattern pointer-events-none fixed inset-0 -z-20 opacity-40" />
+      <div className="relative min-h-screen overflow-x-clip">
+        {/* Live Full-Screen Animated Cyber Background */}
+        <BackgroundAnimation theme={theme} />
 
+        <div className="relative z-10">
         {/* Sticky Navbar */}
         <Navbar
           theme={theme}
@@ -232,32 +225,8 @@ export default function App() {
           onNavigate={navigate}
         />
 
-        {/* Main 880px Wireframe Rail Shell */}
-        <div className="relative mx-auto max-w-[880px] border-x" style={{ borderColor: 'var(--border)' }}>
-          {/* Wide-screen Gutter Annotations on Home */}
-          {path === '/' && (
-            <>
-              <aside className="pointer-events-none absolute -left-[195px] top-[340px] hidden w-[170px] text-right xl:block">
-                <p className="font-mono-code text-[10.5px] italic leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-                  AI × offensive security &amp; Linux systems
-                </p>
-                <svg width="88" height="36" viewBox="0 0 88 36" fill="none" className="ml-auto mt-1 opacity-55">
-                  <path d="M4 6 C 32 10, 56 26, 82 22" stroke="var(--accent)" strokeWidth="1.1" strokeDasharray="3 3" />
-                  <path d="M77 18 L83 22 L77 27" stroke="var(--accent)" strokeWidth="1.1" />
-                </svg>
-              </aside>
-
-              <aside className="pointer-events-none absolute -right-[195px] top-[270px] hidden w-[170px] text-left xl:block">
-                <p className="font-mono-code text-[10.5px] italic leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-                  4th place national CTF · AWS CCP
-                </p>
-                <svg width="88" height="36" viewBox="0 0 88 36" fill="none" className="mt-1 opacity-55">
-                  <path d="M84 6 C 56 10, 32 26, 6 22" stroke="var(--cyan)" strokeWidth="1.1" strokeDasharray="3 3" />
-                  <path d="M11 18 L5 22 L11 27" stroke="var(--cyan)" strokeWidth="1.1" />
-                </svg>
-              </aside>
-            </>
-          )}
+        {/* Full-Width Widescreen Container */}
+        <div className="relative mx-auto w-full max-w-[1440px] px-0 sm:px-4 lg:px-8 xl:px-10">
 
           <main className="min-h-[76vh]">
             {projectDetailMatch ? (
@@ -394,22 +363,30 @@ export default function App() {
             ) : (
               /* HOME OVERVIEW (/) */
               <>
-                <section id="home" className="scroll-mt-16 px-5 pb-12 pt-5 sm:px-8 sm:pt-7">
-                  <motion.div
-                    initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <HeroBanner theme={theme} />
-                  </motion.div>
-
+                <section id="home" className="scroll-mt-16 px-5 pb-14 pt-6 sm:px-8 sm:pt-10">
+                  <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.02fr_1.18fr] lg:gap-12">
+                  {/* Left: Identity, Tagline, Actions & Metrics */}
+                  <div>
                   {/* Profile Header Row */}
                   <motion.div
                     initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between"
+                    transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex flex-col gap-4"
                   >
+                    <button
+                      onClick={() => navigate('/contact')}
+                      className="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 font-mono-code text-[10.5px] backdrop-blur-md transition-colors hover:border-[var(--emerald)]"
+                      style={{
+                        borderColor: 'var(--border-strong)',
+                        backgroundColor: 'var(--surface)',
+                        color: 'var(--ink-secondary)',
+                      }}
+                    >
+                      <span className="status-pulse relative flex h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--emerald)' }} />
+                      {PROFILE.availability}
+                    </button>
+
                     <div className="flex items-start gap-4">
                       <div
                         className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border shadow-lg sm:h-18 sm:w-18"
@@ -435,10 +412,10 @@ export default function App() {
                       </div>
 
                       <div>
-                        <h1 className="font-serif-display text-[38px] leading-none sm:text-[46px]" style={{ color: 'var(--ink)' }}>
+                        <h1 className="font-serif-display text-[42px] leading-none sm:text-[54px]" style={{ color: 'var(--ink)' }}>
                           {PROFILE.name}
                         </h1>
-                        <p className="mt-1.5 text-[14px] font-medium sm:text-[15px]" style={{ color: 'var(--ink-secondary)' }}>
+                        <p className="mt-1.5 text-[14.5px] font-medium sm:text-[15.5px]" style={{ color: 'var(--ink-secondary)' }}>
                           {PROFILE.title}
                         </p>
                         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
@@ -453,26 +430,13 @@ export default function App() {
                         </div>
                       </div>
                     </div>
-
-                    <button
-                      onClick={() => navigate('/contact')}
-                      className="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 font-mono-code text-[10.5px] transition-colors hover:border-[var(--emerald)]"
-                      style={{
-                        borderColor: 'var(--border-strong)',
-                        backgroundColor: 'var(--surface)',
-                        color: 'var(--ink-secondary)',
-                      }}
-                    >
-                      <span className="status-pulse relative flex h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--emerald)' }} />
-                      {PROFILE.availability}
-                    </button>
                   </motion.div>
 
                   {/* Tagline + Summary */}
                   <motion.div
                     initial={{ opacity: 0, y: 14, filter: 'blur(5px)' }}
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                     className="mt-6"
                   >
                     <p
@@ -482,7 +446,7 @@ export default function App() {
                       &ldquo;{PROFILE.tagline}&rdquo;
                     </p>
 
-                    <p className="mt-4 max-w-[68ch] text-[14.5px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                    <p className="mt-4 max-w-[62ch] text-[14.5px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                       I build intelligent security tooling and full-stack software — from{' '}
                       <button
                         onClick={() => openProjectById('auralis')}
@@ -538,7 +502,7 @@ export default function App() {
 
                       <button
                         onClick={() => navigate('/#terminal')}
-                        className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-medium transition-colors hover:border-[var(--cyan)]"
+                        className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-medium backdrop-blur-md transition-colors hover:border-[var(--cyan)]"
                         style={{
                           borderColor: 'var(--border-strong)',
                           backgroundColor: 'var(--surface)',
@@ -551,7 +515,7 @@ export default function App() {
 
                       <button
                         onClick={() => navigate('/contact')}
-                        className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-medium transition-colors hover:border-[var(--accent)]"
+                        className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-medium backdrop-blur-md transition-colors hover:border-[var(--accent)]"
                         style={{
                           borderColor: 'var(--border-strong)',
                           backgroundColor: 'var(--surface)',
@@ -564,9 +528,10 @@ export default function App() {
 
                       <button
                         onClick={() => setCommandOpen(true)}
-                        className="hidden items-center gap-1.5 rounded-full border px-3 py-2 font-mono-code text-[11px] transition-colors hover:border-[var(--accent)] sm:inline-flex"
+                        className="hidden items-center gap-1.5 rounded-full border px-3 py-2 font-mono-code text-[11px] backdrop-blur-md transition-colors hover:border-[var(--accent)] sm:inline-flex"
                         style={{
                           borderColor: 'var(--border)',
+                          backgroundColor: 'var(--surface)',
                           color: 'var(--ink-muted)',
                         }}
                       >
@@ -577,7 +542,7 @@ export default function App() {
 
                     {/* Metric Strip */}
                     <div
-                      className="mt-7 grid grid-cols-2 overflow-hidden rounded-xl border sm:grid-cols-4"
+                      className="mt-7 grid grid-cols-2 overflow-hidden rounded-xl border backdrop-blur-md sm:grid-cols-4"
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
                     >
                       {PROFILE.quickStats.map((stat, idx) => (
@@ -604,6 +569,17 @@ export default function App() {
                       ))}
                     </div>
                   </motion.div>
+                  </div>
+
+                  {/* Right: Huge Playable Interactive Canvas */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.98, filter: 'blur(6px)' }}
+                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                    transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <HeroBanner theme={theme} />
+                  </motion.div>
+                  </div>
                 </section>
 
                 <ExperienceSection />
@@ -614,13 +590,17 @@ export default function App() {
                   onNavigate={navigate}
                 />
 
-                <AuralisLabWidget />
-
-                <InteractiveTerminal
-                  onOpenProject={(proj) => setSelectedProject(proj)}
-                  onOpenResume={() => setResumeOpen(true)}
-                  onToggleTheme={() => toggleTheme()}
-                />
+                {/* Side-by-Side Interactive Signal Lab & Terminal on Widescreen */}
+                <div className="full-bleed-rule py-8 xl:px-8">
+                  <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:items-end">
+                    <AuralisLabWidget />
+                    <InteractiveTerminal
+                      onOpenProject={(proj) => setSelectedProject(proj)}
+                      onOpenResume={() => setResumeOpen(true)}
+                      onToggleTheme={() => toggleTheme()}
+                    />
+                  </div>
+                </div>
 
                 <section className="full-bleed-rule px-5 py-14 sm:px-8">
                   <Reveal>
@@ -721,6 +701,7 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
       </div>
     </MotionConfig>
   )

@@ -101,7 +101,7 @@ export function ContactSection({
       <Reveal delay={0.08}>
         <form
           onSubmit={handleSubmit}
-          className="mt-5 rounded-2xl border p-5 sm:p-6"
+          className="mt-5 rounded-2xl border p-5 backdrop-blur-md sm:p-6"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
         >
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">

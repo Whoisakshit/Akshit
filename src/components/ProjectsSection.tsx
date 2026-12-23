@@ -136,14 +136,10 @@ export function ProjectsSection({
         </div>
       </Reveal>
 
-      {/* Hairline-Divided 2-Column Grid */}
+      {/* Responsive 3-Column Card Grid on Desktop */}
       <motion.div
         layout
-        className="grid grid-cols-1 overflow-hidden rounded-xl border sm:grid-cols-2"
-        style={{
-          borderColor: 'var(--border)',
-          backgroundColor: 'var(--surface)',
-        }}
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
         <AnimatePresence mode="popLayout">
           {filtered.map((project, idx) => (
@@ -155,8 +151,8 @@ export function ProjectsSection({
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => onSelectProject(project)}
-              className="group flex cursor-pointer flex-col border-b p-5 transition-colors hover:bg-[var(--surface-elevated)] sm:odd:border-r"
-              style={{ borderColor: 'var(--border)' }}
+              className="group flex cursor-pointer flex-col rounded-xl border p-5 backdrop-blur-md transition-all hover:-translate-y-1 hover:border-[var(--accent)] hover:bg-[var(--surface-elevated)]"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
             >
               <ProjectVisual type={project.visualType} />
 

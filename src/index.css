@@ -4,9 +4,9 @@
 
 :root {
   --bg: #f6f7fb;
-  --surface: #ffffff;
-  --surface-elevated: #eff1f7;
-  --surface-hover: #e8ebf4;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-elevated: rgba(241, 244, 251, 0.88);
+  --surface-hover: rgba(232, 236, 246, 0.92);
   --ink: #0f1219;
   --ink-secondary: #485063;
   --ink-muted: #6c7489;
@@ -32,24 +32,24 @@
 
 .dark {
   --bg: #0b0d12;
-  --surface: #11141c;
-  --surface-elevated: #171b26;
-  --surface-hover: #1e2331;
+  --surface: rgba(15, 19, 28, 0.72);
+  --surface-elevated: rgba(23, 28, 42, 0.82);
+  --surface-hover: rgba(30, 36, 52, 0.9);
   --ink: #f3f5fa;
-  --ink-secondary: #a4adc2;
-  --ink-muted: #6f788f;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --border-dashed: rgba(255, 255, 255, 0.1);
+  --ink-secondary: #a9b3c8;
+  --ink-muted: #768199;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-dashed: rgba(255, 255, 255, 0.11);
   --accent: #9b5cff;
-  --accent-soft: rgba(155, 92, 255, 0.14);
-  --accent-glow: rgba(155, 92, 255, 0.35);
+  --accent-soft: rgba(155, 92, 255, 0.16);
+  --accent-glow: rgba(155, 92, 255, 0.38);
   --cyan: #00d9ff;
-  --cyan-soft: rgba(0, 217, 255, 0.12);
+  --cyan-soft: rgba(0, 217, 255, 0.14);
   --emerald: #10b981;
-  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --emerald-soft: rgba(16, 185, 129, 0.16);
   --amber: #f59e0b;
-  --nav-bg: rgba(11, 13, 18, 0.78);
+  --nav-bg: rgba(9, 12, 18, 0.68);
   --code-bg: #080a0f;
   --heat-0: #161a24;
   --heat-1: #2f1f56;
@@ -103,21 +103,16 @@
   border-top: 1px dashed var(--border-dashed);
 }
 
-/* Full-viewport horizontal grid line extending past the 860px column */
+/* Glass backdrop for floating cards above live background animation */
+.glass-panel {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Full-viewport horizontal grid line extending edge-to-edge */
 .full-bleed-rule {
   position: relative;
-}
-.full-bleed-rule::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  height: 1px;
-  background-color: var(--border);
-  pointer-events: none;
-  z-index: 1;
+  border-top: 1px solid var(--border);
 }
 
 .full-bleed-rule-dashed::before {

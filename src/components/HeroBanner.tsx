@@ -717,7 +717,7 @@ export function HeroBanner({ theme }: HeroBannerProps) {
 
   return (
     <div
-      className={`group relative h-[215px] w-full overflow-hidden rounded-xl border sm:h-[260px] ${
+      className={`group relative h-[240px] w-full overflow-hidden rounded-2xl border shadow-2xl sm:h-[300px] lg:h-[360px] ${
         mode === 'game' ? 'cursor-crosshair' : 'cursor-pointer'
       }`}
       style={{ borderColor: mode === 'game' ? 'var(--cyan)' : 'var(--border-strong)' }}

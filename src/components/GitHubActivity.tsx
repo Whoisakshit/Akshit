@@ -275,7 +275,7 @@ export function GitHubActivity() {
             </div>
           ) : weeks.length > 0 ? (
             <div className="overflow-x-auto pb-1">
-              <div className="flex gap-[3px]">
+              <div className="grid w-full min-w-[540px] gap-[3px]" style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}>
                 {weeks.map((week, wi) => (
                   <div key={wi} className="flex flex-col gap-[3px]">
                     {week.map((day) => (
@@ -283,7 +283,7 @@ export function GitHubActivity() {
                         key={day.date}
                         onMouseEnter={() => setHoveredDay(day)}
                         onMouseLeave={() => setHoveredDay(null)}
-                        className="h-[10px] w-[10px] rounded-[2px] transition-transform hover:scale-125 sm:h-[11px] sm:w-[11px]"
+                        className="aspect-square w-full rounded-[2px] transition-transform hover:scale-125"
                         style={{ backgroundColor: levelColor(day.level) }}
                         title={`${day.count} on ${day.date}`}
                       />

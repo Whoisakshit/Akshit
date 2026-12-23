@@ -35,7 +35,7 @@ export function useRoute() {
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 60)
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     }
   }, [])
 

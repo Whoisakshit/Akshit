@@ -33,9 +33,11 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
 
   const copyShareUrl = () => {
     const url = `${window.location.origin}/projects/${project.id}`
-    navigator.clipboard?.writeText(url).catch(() => {})
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).catch(() => {})
+    }
     setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    setTimeout(() => setCopied(false), 2200)
   }
 
   return (

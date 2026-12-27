@@ -143,17 +143,12 @@ export function TypingPlayground() {
   }
 
   return (
-    <section className="full-bleed-rule px-5 py-14 sm:px-8">
+    <section className="full-bleed-rule px-5 py-9 sm:px-8">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="mb-1 font-mono-code text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--accent)' }}>
-              Desk Artifact // Input Lab
-            </p>
-            <h2 className="font-serif-display text-[36px] leading-none sm:text-[42px]" style={{ color: 'var(--ink)' }}>
-              Typing playground
-            </h2>
-          </div>
+          <h2 className="font-serif-display text-[32px] leading-none sm:text-[36px]" style={{ color: 'var(--ink)' }}>
+            Typing playground
+          </h2>
 
           <button
             onClick={() => {

@@ -23,7 +23,8 @@ export function ProjectsSection({
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>('All')
   const [search, setSearch] = useState('')
 
-  const filtered = PROJECTS.filter((p) => {
+  const baseList = standalone ? PROJECTS : PROJECTS.filter((p) => p.featured)
+  const filtered = baseList.filter((p) => {
     const matchCat = filter === 'All' || p.category === filter
     const q = search.trim().toLowerCase()
     const matchQuery =
@@ -56,15 +57,12 @@ export function ProjectsSection({
   }
 
   return (
-    <section id="projects" className="full-bleed-rule scroll-mt-14 px-5 py-14 sm:px-8">
+    <section id="projects" className="full-bleed-rule scroll-mt-16 px-5 py-10 sm:px-8">
       <Reveal>
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-1 font-mono-code text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--cyan)' }}>
-              02 // Project Explorer
-            </p>
-            <h2 className="font-serif-display text-[36px] leading-none sm:text-[42px]" style={{ color: 'var(--ink)' }}>
-              Projects
+            <h2 className="font-serif-display text-[34px] leading-none sm:text-[40px]" style={{ color: 'var(--ink)' }}>
+              {standalone ? 'All Projects' : 'Selected Projects'}
             </h2>
           </div>
 
@@ -108,7 +106,8 @@ export function ProjectsSection({
         <div className="mb-6 flex flex-wrap gap-1.5">
           {CATEGORIES.map((cat) => {
             const active = filter === cat
-            const count = cat === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.category === cat).length
+            const count = cat === 'All' ? baseList.length : baseList.filter((p) => p.category === cat).length
+            if (cat !== 'All' && count === 0) return null
             return (
               <button
                 key={cat}
@@ -156,15 +155,10 @@ export function ProjectsSection({
             >
               <ProjectVisual type={project.visualType} />
 
-              <div className="mt-4 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono-code text-[10px]" style={{ color: 'var(--ink-muted)' }}>
-                    {project.number}
-                  </span>
-                  <h3 className="text-[16px] font-semibold tracking-tight" style={{ color: 'var(--ink)' }}>
-                    {project.title}
-                  </h3>
-                </div>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <h3 className="text-[15.5px] font-semibold tracking-tight" style={{ color: 'var(--ink)' }}>
+                  {project.title}
+                </h3>
                 <span
                   className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono-code text-[9.5px]"
                   style={{
@@ -181,16 +175,12 @@ export function ProjectsSection({
                 </span>
               </div>
 
-              <p className="mt-1 text-[13px] font-medium" style={{ color: 'var(--cyan)' }}>
+              <p className="mt-1 flex-1 text-[13px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
                 {project.tagline}
               </p>
 
-              <p className="mt-2 flex-1 text-[13px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                {project.description}
-              </p>
-
-              <div className="mt-3.5 flex flex-wrap gap-1.5">
-                {project.tech.slice(0, 5).map((t) => (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {project.tech.slice(0, 3).map((t) => (
                   <span
                     key={t}
                     className="rounded border px-1.5 py-0.5 font-mono-code text-[10px]"
@@ -206,14 +196,14 @@ export function ProjectsSection({
               </div>
 
               <div
-                className="mt-4 flex items-center justify-between border-t pt-3"
+                className="mt-3.5 flex items-center justify-between border-t pt-2.5"
                 style={{ borderColor: 'var(--border)' }}
               >
                 <span
                   className="inline-flex items-center gap-1 font-mono-code text-[11px] font-medium transition-transform group-hover:translate-x-0.5"
                   style={{ color: 'var(--accent)' }}
                 >
-                  Inspect case study
+                  Details
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
 

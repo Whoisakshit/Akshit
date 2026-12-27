@@ -41,13 +41,10 @@ export function ContactSection({
   }
 
   return (
-    <section id="contact" className="full-bleed-rule scroll-mt-14 px-5 pb-16 pt-14 sm:px-8">
+    <section id="contact" className="full-bleed-rule scroll-mt-16 px-5 pb-14 pt-10 sm:px-8">
       <Reveal>
-        <div className="mb-6">
-          <p className="mb-1 font-mono-code text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--accent)' }}>
-            06 // Transmit Signal
-          </p>
-          <h2 className="font-serif-display text-[36px] leading-none sm:text-[42px]" style={{ color: 'var(--ink)' }}>
+        <div className="mb-5">
+          <h2 className="font-serif-display text-[34px] leading-none sm:text-[40px]" style={{ color: 'var(--ink)' }}>
             Contact
           </h2>
         </div>

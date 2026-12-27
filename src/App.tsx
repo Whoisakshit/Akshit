@@ -330,28 +330,32 @@ export default function App() {
                     </div>
                     <div className="mt-5 space-y-5" style={{ color: 'var(--ink-secondary)' }}>
                       <div>
-                        <h3 className="mb-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>Education</h3>
+                        <h3 className="mb-1 font-mono-code text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>Summary</h3>
+                        <p>{PROFILE.summary}</p>
+                      </div>
+                      <div>
+                        <h3 className="mb-1 font-mono-code text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>Education</h3>
                         <p className="font-semibold" style={{ color: 'var(--ink)' }}>{PROFILE.education.institution} — {PROFILE.education.campus} ({PROFILE.education.period})</p>
                         <p>{PROFILE.education.degree} | CGPA: {PROFILE.education.cgpa}</p>
                       </div>
                       <div>
-                        <h3 className="mb-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>Experience</h3>
+                        <h3 className="mb-1 font-mono-code text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>Experience</h3>
                         <p className="font-semibold" style={{ color: 'var(--ink)' }}>Vice Head, Cyber Security Club — Graphic Era Hill University</p>
                         <p>Co-lead operations, workshops, network security, Linux hardening, and national-level CTF strategy.</p>
                       </div>
                       <div>
-                        <h3 className="mb-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>Achievements &amp; Certifications</h3>
+                        <h3 className="mb-1 font-mono-code text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>Achievements &amp; Certifications</h3>
                         <ul className="list-disc space-y-1 pl-5">
-                          <li><strong style={{ color: 'var(--ink)' }}>National-Level CTF Competition:</strong> 4th place nationwide (2-member team).</li>
+                          <li><strong style={{ color: 'var(--ink)' }}>Grafest 2025 CTF — Graphic Era (Deemed to be University), Dehradun (May 2025):</strong> Secured 4th place nationwide while leading a 2-member team.</li>
                           <li><strong style={{ color: 'var(--ink)' }}>AWS Certified Cloud Practitioner:</strong> Amazon Web Services (AWS).</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="mb-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>Featured Projects</h3>
+                        <h3 className="mb-1 font-mono-code text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>Resume Projects</h3>
                         <ul className="space-y-1.5">
-                          {PROJECTS.map((p) => (
+                          {PROJECTS.filter((p) => ['campusone', 'auralis', 'ctf-solver'].includes(p.id)).map((p) => (
                             <li key={p.id}>
-                              <strong style={{ color: 'var(--ink)' }}>{p.title}</strong> ({p.tech.slice(0, 4).join(', ')}) — {p.tagline}
+                              <strong style={{ color: 'var(--ink)' }}>{p.title}</strong> ({p.tech.join(', ')}) — {p.description}
                             </li>
                           ))}
                         </ul>
@@ -439,54 +443,12 @@ export default function App() {
                     transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                     className="mt-6"
                   >
-                    <p
-                      className="border-l-2 pl-3.5 font-mono-code text-[12.5px] italic sm:text-[13px]"
-                      style={{ borderColor: 'var(--accent)', color: 'var(--cyan)' }}
-                    >
-                      &ldquo;{PROFILE.tagline}&rdquo;
+                    <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                      {PROFILE.summary}
                     </p>
-
-                    <p className="mt-4 max-w-[62ch] text-[14.5px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                      I build intelligent security tooling and full-stack software — from{' '}
-                      <button
-                        onClick={() => openProjectById('auralis')}
-                        className="font-medium underline decoration-[var(--accent)]/60 underline-offset-4 transition-colors hover:text-[var(--accent)]"
-                        style={{ color: 'var(--ink)' }}
-                      >
-                        Auralis
-                      </button>{' '}
-                      voice-cloning detection to{' '}
-                      <button
-                        onClick={() => openProjectById('ctf-solver')}
-                        className="font-medium underline decoration-[var(--cyan)]/60 underline-offset-4 transition-colors hover:text-[var(--cyan)]"
-                        style={{ color: 'var(--ink)' }}
-                      >
-                        multi-agent CTF solvers
-                      </button>{' '}
-                      and{' '}
-                      <button
-                        onClick={() => openProjectById('pentagi')}
-                        className="font-medium underline decoration-[var(--accent)]/60 underline-offset-4 transition-colors hover:text-[var(--accent)]"
-                        style={{ color: 'var(--ink)' }}
-                      >
-                        automated pentesting
-                      </button>
-                      .
-                    </p>
-
-                    <div className="mt-3.5 flex flex-wrap items-center gap-2 font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                      {PROFILE.specialtyChips.map((chip, idx) => (
-                        <span key={chip} className="inline-flex items-center gap-2">
-                          <span>{chip}</span>
-                          {idx < PROFILE.specialtyChips.length - 1 && (
-                            <span style={{ color: 'var(--accent)' }}>&middot;</span>
-                          )}
-                        </span>
-                      ))}
-                    </div>
 
                     {/* Action Bar */}
-                    <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5">
                       <button
                         onClick={() => setResumeOpen(true)}
                         className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold text-white transition-transform hover:scale-[1.03]"
@@ -510,7 +472,7 @@ export default function App() {
                         }}
                       >
                         <Terminal className="h-3.5 w-3.5" style={{ color: 'var(--cyan)' }} />
-                        Launch Shell
+                        Terminal
                       </button>
 
                       <button
@@ -523,7 +485,7 @@ export default function App() {
                         }}
                       >
                         <Mail className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
-                        Contact me
+                        Contact
                       </button>
 
                       <button
@@ -540,17 +502,15 @@ export default function App() {
                       </button>
                     </div>
 
-                    {/* Metric Strip */}
+                    {/* Concise Metric Strip */}
                     <div
-                      className="mt-7 grid grid-cols-2 overflow-hidden rounded-xl border backdrop-blur-md sm:grid-cols-4"
+                      className="mt-6 grid grid-cols-3 overflow-hidden rounded-xl border backdrop-blur-md"
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
                     >
                       {PROFILE.quickStats.map((stat, idx) => (
                         <div
                           key={stat.label}
-                          className={`p-3.5 sm:p-4 ${
-                            idx < 3 ? 'border-b sm:border-b-0 sm:border-r' : ''
-                          } ${idx % 2 === 0 ? 'border-r sm:border-r' : ''}`}
+                          className={`p-3.5 ${idx < 2 ? 'border-r' : ''}`}
                           style={{ borderColor: 'var(--border)' }}
                         >
                           <p
@@ -559,10 +519,10 @@ export default function App() {
                           >
                             {stat.value}
                           </p>
-                          <p className="mt-0.5 text-[12px] font-medium" style={{ color: 'var(--ink)' }}>
+                          <p className="mt-0.5 text-[11.5px] font-medium leading-tight" style={{ color: 'var(--ink)' }}>
                             {stat.label}
                           </p>
-                          <p className="font-mono-code text-[10px]" style={{ color: 'var(--ink-muted)' }}>
+                          <p className="font-mono-code text-[9.5px]" style={{ color: 'var(--ink-muted)' }}>
                             {stat.detail}
                           </p>
                         </div>
@@ -582,16 +542,16 @@ export default function App() {
                   </div>
                 </section>
 
-                <ExperienceSection />
-
                 <ProjectsSection
                   selectedProject={selectedProject}
                   onSelectProject={setSelectedProject}
                   onNavigate={navigate}
                 />
 
+                <ExperienceSection />
+
                 {/* Side-by-Side Interactive Signal Lab & Terminal on Widescreen */}
-                <div className="full-bleed-rule py-8 xl:px-8">
+                <div className="full-bleed-rule py-6 xl:px-8">
                   <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:items-end">
                     <AuralisLabWidget />
                     <InteractiveTerminal
@@ -601,40 +561,6 @@ export default function App() {
                     />
                   </div>
                 </div>
-
-                <section className="full-bleed-rule px-5 py-14 sm:px-8">
-                  <Reveal>
-                    <p className="mb-1 font-mono-code text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--accent)' }}>
-                      03b // Profile Note
-                    </p>
-                    <h2 className="font-serif-display text-[36px] leading-none sm:text-[42px]" style={{ color: 'var(--ink)' }}>
-                      About
-                    </h2>
-                    <div className="mt-5 max-w-[68ch] space-y-3.5 text-[14.5px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                      {PROFILE.bio.map((para, i) => (
-                        <p key={i}>{para}</p>
-                      ))}
-                    </div>
-                    <div className="mt-6 flex flex-wrap items-center gap-2">
-                      <span className="font-mono-code text-[10.5px] uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
-                        Exploring:
-                      </span>
-                      {PROFILE.interests.map((interest) => (
-                        <span
-                          key={interest}
-                          className="rounded-full border px-2.5 py-1 font-mono-code text-[10.5px]"
-                          style={{
-                            borderColor: 'var(--border)',
-                            backgroundColor: 'var(--surface)',
-                            color: 'var(--ink-secondary)',
-                          }}
-                        >
-                          {interest}
-                        </span>
-                      ))}
-                    </div>
-                  </Reveal>
-                </section>
 
                 <TechStackSection onOpenProject={(proj) => setSelectedProject(proj)} />
 

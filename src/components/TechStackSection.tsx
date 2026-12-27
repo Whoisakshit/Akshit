@@ -14,19 +14,14 @@ export function TechStackSection({ onOpenProject }: TechStackSectionProps) {
   const filtered = active === 'All' ? SKILLS : SKILLS.filter((s) => s.category === active)
 
   return (
-    <section id="skills" className="full-bleed-rule scroll-mt-14 px-5 py-14 sm:px-8">
+    <section id="skills" className="full-bleed-rule scroll-mt-16 px-5 py-10 sm:px-8">
       <Reveal>
-        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="mb-1 font-mono-code text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--accent)' }}>
-              04 // Arsenal &amp; Stack
-            </p>
-            <h2 className="font-serif-display text-[36px] leading-none sm:text-[42px]" style={{ color: 'var(--ink)' }}>
-              Tech Stack
-            </h2>
-          </div>
-          <span className="font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-            linked pills open proof ↗
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <h2 className="font-serif-display text-[34px] leading-none sm:text-[40px]" style={{ color: 'var(--ink)' }}>
+            Tech Stack
+          </h2>
+          <span className="font-mono-code text-[10.5px]" style={{ color: 'var(--ink-muted)' }}>
+            click linked skills for proof ↗
           </span>
         </div>
       </Reveal>

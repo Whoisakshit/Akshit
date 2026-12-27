@@ -31,10 +31,12 @@ const COMMAND_NAMES = [
   'whoami',
   'about',
   'projects',
+  'cat agentbastion.md',
   'cat auralis.md',
   'cat pentagi.md',
   'cat ctf-solver.md',
   'cat campusone.md',
+  'cat displaceos.md',
   'cat resume.txt',
   'skills',
   'certifications',
@@ -122,7 +124,6 @@ export function InteractiveTerminal({
       pushLines([
         { type: 'accent', text: `${PROFILE.name} (${PROFILE.handle})` },
         { type: 'output', text: `${PROFILE.title}` },
-        { type: 'output', text: `${PROFILE.education.degree}` },
         { type: 'output', text: `${PROFILE.education.institution} · ${PROFILE.education.period} · CGPA ${PROFILE.education.cgpa}` },
         { type: 'emerald', text: `Status: ${PROFILE.availability}` },
       ])
@@ -136,8 +137,8 @@ export function InteractiveTerminal({
 
     if (lower === 'ls') {
       pushLines([
-        { type: 'cyan', text: 'README.md   resume.txt   auralis.md   pentagi.md   ctf-solver.md' },
-        { type: 'cyan', text: 'campusone.md   process-monitor.md   route-optimizer.md   contact.vcf' },
+        { type: 'cyan', text: 'agentbastion.md   auralis.md   pentagi.md   ctf-solver.md' },
+        { type: 'cyan', text: 'campusone.md   displaceos.md   resume.txt   contact.vcf' },
       ])
       return
     }
@@ -187,11 +188,11 @@ export function InteractiveTerminal({
     }
 
     if (lower === 'skills') {
-      const groups = ['Languages', 'Cybersecurity', 'AI & Backend', 'Cloud & DevOps', 'Tools'] as const
+      const groups = ['Languages', 'Cybersecurity', 'AI & Web', 'Cloud & Tools'] as const
       pushLines(
         groups.map((g) => ({
           type: 'output' as const,
-          text: `${g.padEnd(15)}: ${SKILLS.filter((s) => s.category === g)
+          text: `${g.padEnd(14)}: ${SKILLS.filter((s) => s.category === g)
             .map((s) => s.name)
             .join(', ')}`,
         })),
@@ -202,9 +203,9 @@ export function InteractiveTerminal({
     if (lower === 'ctf') {
       pushLines([
         { type: 'accent', text: 'Capture The Flag & Security Leadership:' },
-        { type: 'emerald', text: '  ★ 4th Place Nationwide — National-Level CTF Competition (2-member team)' },
+        { type: 'emerald', text: '  ★ 4th Place Nationwide — Grafest 2025 CTF, Dehradun (May 2025)' },
         { type: 'output', text: '  • Vice Head, Cyber Security Club — GEHU Bhimtal' },
-        { type: 'output', text: '  • Built ctf-solver: Dockerized 3-agent LLM solver (Claude, Codex, Gemini)' },
+        { type: 'output', text: '  • Built ctf-solver: Dockerized 3-agent LLM solver' },
       ])
       return
     }
@@ -234,7 +235,7 @@ export function InteractiveTerminal({
       pushLines([
         { type: 'emerald', text: `[OK] Availability : ${PROFILE.availability}` },
         { type: 'output', text: `[INFO] Location   : ${PROFILE.location}` },
-        { type: 'output', text: `[INFO] Semester   : ${PROFILE.education.semester} (Class of 2028)` },
+        { type: 'output', text: `[INFO] Degree     : ${PROFILE.education.period} (CGPA ${PROFILE.education.cgpa})` },
       ])
       return
     }
@@ -321,17 +322,12 @@ export function InteractiveTerminal({
   return (
     <section id="terminal" className="scroll-mt-16 px-5 py-8 sm:px-8 xl:px-0">
       <Reveal>
-        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="mb-1 font-mono-code text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--cyan)' }}>
-              03 // Interactive Shell
-            </p>
-            <h2 className="font-serif-display text-[36px] leading-none sm:text-[42px]" style={{ color: 'var(--ink)' }}>
-              Terminal
-            </h2>
-          </div>
-          <span className="font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-            tab to autocomplete · ↑/↓ history
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <h2 className="font-serif-display text-[34px] leading-none sm:text-[40px]" style={{ color: 'var(--ink)' }}>
+            Terminal
+          </h2>
+          <span className="font-mono-code text-[10.5px]" style={{ color: 'var(--ink-muted)' }}>
+            tab autocomplete · ↑/↓ history
           </span>
         </div>
       </Reveal>

@@ -1,15 +1,11 @@
 export interface ExperienceItem {
   id: string
-  tag: string
   org: string
   role: string
   period: string
-  headline: string
-  kind: 'leadership' | 'research' | 'ai' | 'systems'
-  summary: string
-  highlights: string[]
+  location: string
+  bullets: string[]
   tech: string[]
-  link?: { label: string; url: string }
 }
 
 export interface ProjectItem {
@@ -29,12 +25,12 @@ export interface ProjectItem {
   tech: string[]
   github?: string
   accent: 'purple' | 'cyan' | 'emerald'
-  visualType: 'auralis' | 'pentagi' | 'ctf' | 'campus' | 'proc' | 'route'
+  visualType: 'agentbastion' | 'auralis' | 'pentagi' | 'ctf' | 'campus' | 'displaceos' | 'proc' | 'route'
 }
 
 export interface SkillItem {
   name: string
-  category: 'Languages' | 'Cybersecurity' | 'AI & Backend' | 'Cloud & DevOps' | 'Tools'
+  category: 'Languages' | 'Cybersecurity' | 'AI & Web' | 'Cloud & Tools'
   icon: string
   highlight?: boolean
   projectLink?: string
@@ -44,36 +40,33 @@ export const PROFILE = {
   name: 'Akshit Khurana',
   initials: 'AK',
   handle: 'Whoisakshit',
-  title: 'Cybersecurity Engineer · AI & Security Developer',
+  title: 'Cybersecurity & AI Developer',
   shortRole: 'B.Tech CSE (Hons.) — Cyber Security',
-  tagline: 'Building intelligent systems. Breaking boundaries. Securing the digital world.',
+  tagline: 'Building intelligent systems. Securing the digital world.',
   location: 'Bhimtal, Uttarakhand, India',
+  website: 'https://akshit-khurana.vercel.app',
   timezone: 'Asia/Kolkata',
-  availability: 'Open to internships & collaborations',
+  availability: 'Open to internships',
+  summary:
+    'B.Tech CSE (Hons.) Cyber Security student (2028) building AI security tools and full-stack apps. AWS Cloud Practitioner & 4th-place national finalist at Grafest 2025 CTF.',
   education: {
     institution: 'Graphic Era Hill University',
     campus: 'Bhimtal, India',
-    degree: 'B.Tech in Computer Science (Hons.) — Cyber Security',
+    degree: 'B.Tech in Computer Science (Hons.) with Cyber Security',
     period: '08/2024 – 06/2028',
-    semester: '5th Semester',
     cgpa: '8.0 / 10.00',
     coursework: [
       'Data Structures & Algorithms',
-      'Database Management Systems',
+      'DBMS',
       'Operating Systems',
       'Computer Networks',
     ],
   },
   bio: [
-    "I'm a Computer Science (Hons.) student specializing in Cyber Security at Graphic Era Hill University, Bhimtal, focused on building intelligent security tools and exploring the intersection of AI and offensive security.",
-    "From engineering AI-powered voice deepfake detection and Dockerized multi-agent CTF solvers to hardening Linux workflows and shipping full-stack apps, I care about systems that are fast, observable, and resilient by design.",
+    "I'm a B.Tech CSE (Hons.) Cyber Security student at Graphic Era Hill University, Bhimtal, focused on the intersection of AI and practical security engineering.",
+    'I enjoy building real-time anti-spoofing models, MCP firewalls, multi-agent CTF solvers, and clean full-stack systems.',
   ],
-  specialtyChips: [
-    'Offensive Security',
-    'AI & Deepfake Detection',
-    'Multi-Agent Systems',
-    'Full-Stack & Cloud',
-  ],
+  specialtyChips: ['AI Security', 'Offensive Sec', 'Full-Stack', 'Cloud'],
   contact: {
     email: 'akshit1771@gmail.com',
     phone: '+91-8218293270',
@@ -82,164 +75,132 @@ export const PROFILE = {
     linkedin: 'https://www.linkedin.com/in/akshit-khurana-ab052b326/',
   },
   quickStats: [
-    { value: '4th', label: 'National CTF rank', detail: '2-member team' },
+    { value: '4th', label: 'Grafest 2025 CTF', detail: 'National finalist' },
     { value: 'AWS', label: 'Cloud Practitioner', detail: 'Certified' },
-    { value: '6+', label: 'Built systems', detail: 'AI, Sec & Full-Stack' },
     { value: '8.0', label: 'CGPA / 10.00', detail: 'GEHU Bhimtal' },
   ],
   certifications: [
     {
-      title: 'AWS Certified Cloud Practitioner',
-      issuer: 'Amazon Web Services (AWS)',
-      badge: 'Verified Cert',
-      detail: 'Foundational cloud architecture, IAM, shared responsibility, billing, and AWS security services.',
+      title: 'Grafest 2025 CTF — 4th Place',
+      issuer: 'Graphic Era (Deemed to be University), Dehradun',
+      badge: 'May 2025',
+      detail: 'Secured 4th place nationwide while leading a 2-member team.',
     },
     {
-      title: 'National-Level CTF Finalist — 4th Place',
-      issuer: 'National Capture The Flag Competition',
-      badge: 'Top 4 Nationwide',
-      detail: 'Secured 4th place nationwide while leading a 2-member team across offensive & defensive challenges.',
+      title: 'AWS Certified Cloud Practitioner',
+      issuer: 'Amazon Web Services (AWS)',
+      badge: 'Certified',
+      detail: 'Foundational cloud architecture, IAM, and AWS security services.',
     },
   ],
   interests: [
-    'Cloud Security',
+    'AI Security',
+    'MCP / Agent Safety',
     'Offensive Security',
-    'AI in Cybersecurity',
-    'Security Automation',
-    'Vulnerability Research',
-    'Threat Detection',
+    'Cloud Security',
+    'Deepfake Detection',
   ],
 }
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: 'gehu-cyber-club',
-    tag: 'leadership',
-    org: 'gehu/cyber-security-club',
+    org: 'Graphic Era Hill University',
     role: 'Vice Head, Cyber Security Club',
     period: 'Present',
-    headline: 'Co-lead club operations, technical sessions, and national CTF preparation',
-    kind: 'leadership',
-    summary:
-      'Leading hands-on cybersecurity sessions and peer mentorship at Graphic Era Hill University, Bhimtal, spanning network security, Linux hardening, and competitive Capture The Flag problem-solving.',
-    highlights: [
-      'Co-lead club operations, technical workshops, and peer mentorship across network security, Linux hardening, and CTF problem-solving.',
-      'Coordinate team preparation, tooling setups, and competition strategy for collegiate and national-level CTF events.',
-      'Guided a 2-member squad to a 4th-place nationwide finish at a national-level Capture The Flag competition.',
+    location: 'Bhimtal, India',
+    bullets: [
+      'Co-lead club operations, technical sessions, and mentorship in network security, Linux hardening, and CTF problem-solving.',
+      'Coordinate team preparation and strategy for collegiate and national-level CTF competitions.',
     ],
-    tech: ['Linux Hardening', 'Network Security', 'CTFs', 'Mentorship'],
-  },
-  {
-    id: 'offensive-automation',
-    tag: 'offensive-sec',
-    org: 'pentagi / ctf-solver',
-    role: 'AI-Assisted Security & Offensive Lab Research',
-    period: '2025 – Present',
-    headline: 'Automating penetration testing and sandboxed multi-agent CTF workflows',
-    kind: 'ai',
-    summary:
-      'Experimenting with autonomous security workflows by extending PentAGI and architecting CTF Solver — orchestrating multiple LLM agents inside isolated Docker containers with offensive security tooling.',
-    highlights: [
-      'Orchestrated 3 LLM agents (Claude, Codex, and Gemini) inside Dockerized sandboxes for safe automated challenge analysis.',
-      'Customized PentAGI workflows integrating Go services, Kali Linux containers, Python tooling, and Gemini API analysis.',
-      'Practiced web application penetration testing across OWASP Top 10 classes: XSS, SQL Injection, and CSRF.',
-    ],
-    tech: ['Go', 'Docker', 'Kali Linux', 'Gemini API', 'Burp Suite', 'Nmap'],
-    link: { label: 'ctf-solver', url: 'https://github.com/Whoisakshit/ctf-solver' },
-  },
-  {
-    id: 'deepfake-audio-ml',
-    tag: 'ai-security',
-    org: 'auralis',
-    role: 'AI Voice-Cloning & Deepfake Detection Engineering',
-    period: '2025 – Present',
-    headline: 'Building real-vs-cloned voice detection with Wav2Vec2 and spectrogram analysis',
-    kind: 'research',
-    summary:
-      'Developing Auralis to detect synthetic and cloned audio recordings using transformer-based speech representations, FastAPI inference endpoints, MongoDB logging, and spectrogram visual diagnostics.',
-    highlights: [
-      'Designed inference pipeline returning real vs AI-generated voice classification with confidence scores.',
-      'Built live audio testing and visual spectrogram inspection workflows backed by FastAPI and MongoDB.',
-      'Researching advanced anti-spoofing speech architectures including XLS-R and AASIST.',
-    ],
-    tech: ['Python', 'FastAPI', 'Wav2Vec2', 'MongoDB', 'Spectrograms'],
-  },
-  {
-    id: 'fullstack-systems',
-    tag: 'engineering',
-    org: 'campusone / proc-mon',
-    role: 'Full-Stack Applications & Linux Systems Programming',
-    period: '2024 – Present',
-    headline: 'Shipping normalized relational systems and low-level Linux /proc utilities',
-    kind: 'systems',
-    summary:
-      'Combining core CS fundamentals with practical product engineering — from a 9-module RBAC campus operations platform to C++ Linux system monitors and graph-based pathfinders.',
-    highlights: [
-      'Engineered CampusOne with a React frontend, Flask REST API, and normalized 9-module MySQL relational schema.',
-      'Built a Linux process monitoring utility in C++ parsing real-time telemetry directly from the /proc filesystem.',
-      'Implemented and compared Dijkstra, Bellman-Ford, and A* search algorithms for interactive route optimization.',
-    ],
-    tech: ['React.js', 'Flask', 'MySQL', 'C++', 'Linux /proc', 'Algorithms'],
-    link: { label: 'CampusOne', url: 'https://github.com/Whoisakshit/CampusOne' },
+    tech: ['Network Security', 'Linux Hardening', 'CTFs'],
   },
 ]
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'auralis',
+    id: 'agentbastion',
     number: '01',
-    title: 'Auralis',
-    tagline: 'AI Voice Cloning & Deepfake Detection',
+    title: 'AgentBastion',
+    tagline: 'AI Agent Firewall & MCP Security Proxy',
     category: 'AI & Security',
-    status: 'Active R&D',
-    period: '2025 – Present',
+    status: 'Active Dev',
+    period: '2026',
     featured: true,
     description:
-      'Detects whether an audio clip is a genuine human voice or AI-generated clone with confidence scoring and spectrogram diagnostics.',
+      'Security proxy between LLM agents and MCP tool servers that blocks poisoned tools, rug-pulls, and prompt injection.',
     longDescription:
-      'Auralis tackles synthetic voice threats by combining transformer speech representations (Wav2Vec2) with FastAPI inference services and interactive spectrogram visualization. Built to test live recordings and explore next-generation audio anti-spoofing backbones like XLS-R and AASIST.',
+      'AgentBastion sits between tool-using LLM agents and their MCP (Model Context Protocol) servers. It defends against poisoned tool descriptions, mid-session rug-pull mutations, indirect prompt injection, and secret/PII exfiltration, with a SHA-256 hash-chained audit log and human-in-the-loop approval queue.',
     features: [
-      'Real vs AI-generated voice binary classification',
-      'Calibrated confidence score reporting per clip',
-      'Interactive audio spectrogram visualization',
-      'Live audio capture and testing workflow',
-      'REST backend API with MongoDB persistence',
+      'MCP security proxy wrapping stdio tool servers with Python MCP SDK',
+      'Per-tool YAML policy engine (allow / deny / require_approval + rate limits)',
+      'Poisoned tool description & mid-session schema rug-pull scanner',
+      'Session taint tracker blocking secret/PII exfiltration & Base64 payloads',
+      'SQLite human-in-the-loop approval queue + SHA-256 hash-chained audit log',
     ],
-    highlight: 'Exploring advanced audio anti-spoofing architectures such as XLS-R and AASIST.',
-    architecture: ['Audio Input / Live Mic', 'Pre-processing & Spectrogram', 'Wav2Vec2 Classifier', 'FastAPI + MongoDB API'],
-    tech: ['Python', 'FastAPI', 'Wav2Vec2', 'MongoDB', 'JavaScript', 'Spectrogram'],
+    highlight: 'Benchmarks indirect prompt injection defense inside an isolated Docker sandbox.',
+    architecture: ['LLM Agent', 'MCP Proxy & Scanner', 'YAML Policy & Taint', 'Sandboxed Tools'],
+    tech: ['Python', 'MCP', 'Docker', 'SQLite', 'YAML', 'Gemini'],
+    github: 'https://github.com/Whoisakshit/AgentBastion',
+    accent: 'emerald',
+    visualType: 'agentbastion',
+  },
+  {
+    id: 'auralis',
+    number: '02',
+    title: 'Auralis',
+    tagline: 'Real-Time Voice Deepfake Detection',
+    category: 'AI & Security',
+    status: 'Open Source',
+    period: '2025 – 2026',
+    featured: true,
+    description:
+      'Dual-model anti-spoofing ensemble (XLS-R 300M + W2V2-AASIST) with a live UDP SIP proxy for call protection.',
+    longDescription:
+      'Engineered a real-time voice deepfake and impersonation detection platform combining a 60% XLS-R 300M deepfake classifier and 40% W2V2-AASIST ONNX ensemble with STFT Wiener denoising, 80 Hz high-pass filtering, and a 0–100 Speaker Trust Score. Includes an async UDP SIP Registrar/Proxy (:5060) for live MicroSIP–Linphone calls.',
+    features: [
+      'Dual-model ensemble: 60% XLS-R 300M + 40% W2V2-AASIST ONNX (0–100 Trust Score)',
+      'Async UDP SIP Registrar/Proxy (:5060) with RFC 3261 CANCEL matching & NAT patching',
+      'LAN-only IP guard and optional MD5 Digest Authentication',
+      'EMA smoothing (α=0.45) with spoof alerts & chimes below 45% trust',
+      'Live Hindi/English transcription (Google STT + offline Whisper) & SQLite history',
+    ],
+    highlight: 'Real-time live VoIP deepfake detection with STFT denoising and pulsing alerts.',
+    architecture: ['SIP Call (:5060)', 'Wiener Denoise + Gate', 'XLS-R + AASIST ONNX', 'Trust Score & Alerts'],
+    tech: ['Python', 'FastAPI', 'ONNX', 'SIP', 'SQLite', 'React'],
+    github: 'https://github.com/Whoisakshit/Auralis',
     accent: 'purple',
     visualType: 'auralis',
   },
   {
     id: 'pentagi',
-    number: '02',
-    title: 'PentAGI',
-    tagline: 'Automated AI Penetration Testing',
+    number: '03',
+    title: 'PentAGI-Gemini',
+    tagline: 'Autonomous AI Pentesting via Gemini',
     category: 'Offensive Sec',
-    status: 'Customizing',
-    period: '2025 – Present',
+    status: 'Open Source',
+    period: '2025 – 2026',
     featured: true,
     description:
-      'Customizing an AI-powered penetration-testing platform that automates stages of web security assessment inside containers.',
+      'Customized PentAGI fork powered by Google Gemini for lower-cost autonomous penetration testing in Docker.',
     longDescription:
-      'Working on customizing and improving PentAGI to streamline reconnaissance, vulnerability discovery, and structured reporting. Runs offensive security tools inside isolated Kali Linux and Docker containers orchestrated by AI-driven workflows using Gemini API.',
+      'A modified fork of PentAGI that swaps in Google Gemini as the core LLM provider, reducing API costs and simplifying deployment while keeping the autonomous multi-stage penetration testing workflow intact.',
     features: [
-      'Automated multi-stage penetration-testing workflows',
-      'AI-assisted vulnerability analysis and prioritization',
-      'Integration with containerized security tooling',
-      'Structured vulnerability discovery and reporting',
-      'Isolated Docker & Kali Linux execution environments',
+      'Google Gemini integration for autonomous security planning',
+      'Significantly lower API cost for extended pentest workflows',
+      'Docker-ready containerized execution environment',
+      'Structured recon, vulnerability discovery, and reporting',
     ],
-    highlight: 'Exploring ways to make penetration testing more autonomous through AI-driven workflows.',
-    architecture: ['Target Scope', 'AI Planner (Gemini API)', 'Go Orchestrator', 'Sandboxed Kali Container'],
-    tech: ['Go', 'Docker', 'Kali Linux', 'Python', 'Gemini API'],
+    highlight: 'Built for security researchers, students, and AI-assisted security testing.',
+    architecture: ['Target Scope', 'Gemini Planner', 'Go Orchestrator', 'Docker Tools'],
+    tech: ['Go', 'Docker', 'Gemini', 'Python', 'Kali'],
+    github: 'https://github.com/Whoisakshit/PentAgi-Gemini',
     accent: 'cyan',
     visualType: 'pentagi',
   },
   {
     id: 'ctf-solver',
-    number: '03',
+    number: '04',
     title: 'CTF Solver',
     tagline: 'Multi-Agent AI Framework for CTFs',
     category: 'Offensive Sec',
@@ -247,94 +208,115 @@ export const PROJECTS: ProjectItem[] = [
     period: '2025',
     featured: true,
     description:
-      'Orchestrates 3 LLM agents (Claude, Codex, and Gemini) inside Docker sandboxes to safely analyze and solve CTF challenges.',
+      'Orchestrates 3 LLM agents (Claude, Codex, Gemini) inside Docker sandboxes for safe CTF challenge solving.',
     longDescription:
-      'Built an automated multi-agent AI framework for Capture The Flag competitions that coordinates Claude, Codex, and Gemini in parallel. Isolates agent execution and CLI CTF tools inside Docker-based sandboxed containers so automated challenge analysis runs safely and reproducibly.',
+      'Built an automated multi-agent AI framework for Capture The Flag competitions that coordinates Claude, Codex, and Gemini inside Docker-based sandboxed containers to safely isolate and run challenge analysis tooling.',
     features: [
-      '3-agent orchestration combining Claude, Codex, and Gemini',
+      '3-agent orchestration: Claude, Codex, and Gemini',
       'Docker-based sandbox isolation for safe tool execution',
-      'Automated challenge triage and artifact inspection',
-      'Modular integration with standard CTF utilities',
+      'Automated challenge triage and artifact analysis',
     ],
-    highlight: 'Multi-model collaboration paired with hard container sandboxing.',
-    architecture: ['Challenge Input', 'Multi-Agent Router', 'Claude / Codex / Gemini', 'Docker Tool Sandbox'],
-    tech: ['Docker', 'Claude', 'Codex', 'Gemini', 'Python', 'Linux'],
+    highlight: 'Multi-model collaboration paired with container sandboxing.',
+    architecture: ['Challenge', 'Agent Router', 'Claude / Codex / Gemini', 'Docker Sandbox'],
+    tech: ['Python', 'Docker', 'Claude', 'Codex', 'Gemini'],
     github: 'https://github.com/Whoisakshit/ctf-solver',
     accent: 'emerald',
     visualType: 'ctf',
   },
   {
     id: 'campusone',
-    number: '04',
+    number: '05',
     title: 'CampusOne',
     tagline: 'Unified Campus Operations System',
     category: 'Full-Stack',
-    status: 'Shipped',
+    status: 'Open Source',
     period: '2025',
     featured: true,
     description:
-      'Full-stack campus platform across 9 normalized MySQL modules: students, faculty, timetables, attendance, exams, and analytics.',
+      'Full-stack React + Flask + MySQL platform uniting 9 normalized campus modules with strict FK integrity.',
     longDescription:
-      'Engineered a centralized institutional management system with a React frontend, Flask REST API, and normalized MySQL relational schema. Enforces primary/foreign key integrity, multi-table SQL joins, and role-based access control across 9 operational modules.',
+      'Engineered a centralized campus operations web app with a React frontend, Flask REST backend, and normalized MySQL schema covering 9 modules: students, faculty, timetables and rooms, attendance, exams, events, complaints, inventory and maintenance, and analytics.',
     features: [
-      '9 integrated relational modules with strict normalization',
-      'Student, faculty, attendance, timetable, and exam management',
-      'Events, complaints, inventory, maintenance, and analytics',
-      'Role-Based Access Control (RBAC) across user tiers',
-      'Multi-table SQL joins preserving referential integrity',
+      '9 normalized relational modules across institutional workflows',
+      'Primary/foreign key constraints & multi-table SQL joins',
+      'Role-based access control across students, faculty, and admins',
     ],
-    highlight: 'Architected 9 normalized modules with zero redundant institutional state.',
-    architecture: ['React.js Frontend', 'Flask REST API', 'RBAC Middleware', 'Normalized MySQL (9 Modules)'],
-    tech: ['React.js', 'Flask', 'MySQL', 'REST API', 'RBAC', 'SQL'],
+    highlight: 'Strict relational normalization across 9 tightly linked modules.',
+    architecture: ['React UI', 'Flask REST API', 'RBAC Layer', 'MySQL (9 Modules)'],
+    tech: ['React.js', 'Flask', 'MySQL', 'REST API'],
     github: 'https://github.com/Whoisakshit/CampusOne',
     accent: 'purple',
     visualType: 'campus',
   },
   {
+    id: 'displaceos',
+    number: '06',
+    title: 'DisplaceOS',
+    tagline: 'Disaster Relief Coordination Platform',
+    category: 'Full-Stack',
+    status: 'Open Source',
+    period: '2026',
+    featured: true,
+    description:
+      'Smart disaster relief coordination platform built in TypeScript (`Opus-5.5`) for rapid response workflows.',
+    longDescription:
+      'Smart Disaster Relief Coordination Platform repository (Opus-5.5) exploring structured, reliable TypeScript tooling for emergency relief logistics and coordination.',
+    features: [
+      'TypeScript-first coordination platform architecture',
+      'Designed around disaster relief operations and response workflows',
+      'Open-source repository with community fork activity',
+    ],
+    highlight: 'Latest full-stack coordination project on GitHub.',
+    architecture: ['TypeScript App', 'Relief Workflows', 'Resource Mapping', 'Coordination UI'],
+    tech: ['TypeScript', 'React', 'Node.js'],
+    github: 'https://github.com/Whoisakshit/Opus-5.5',
+    accent: 'cyan',
+    visualType: 'displaceos',
+  },
+  {
     id: 'process-monitor',
-    number: '05',
+    number: '07',
     title: 'Process-Monitor',
-    tagline: 'Linux /proc System Telemetry Utility',
+    tagline: 'Linux /proc System Monitor in C++',
     category: 'Systems & Algos',
-    status: 'Built',
-    period: '2024 – 2025',
+    status: 'Open Source',
+    period: '2025',
     featured: false,
     description:
-      'Low-level C++ utility that inspects running Linux processes directly through the virtual /proc filesystem.',
+      'Lightweight C++ utility inspecting live Linux processes directly from the virtual /proc filesystem.',
     longDescription:
-      'A systems programming project exploring how Linux exposes kernel process tables in user space. Parses /proc entries directly in C++ to extract PID metadata, execution states, and real-time process telemetry without relying on heavy external wrappers.',
+      'Systems programming utility exploring Linux OS internals by parsing /proc entries directly in C++ to extract PID metadata, process states, and telemetry.',
     features: [
       'Direct parsing of the Linux /proc virtual filesystem',
-      'Structured extraction of live process metadata',
-      'Lightweight C++ terminal monitoring workflow',
+      'Lightweight C++ terminal monitoring utility',
     ],
-    highlight: 'Hands-on exploration of OS internals and Linux kernel-to-userspace interfaces.',
-    architecture: ['Linux Kernel Tables', '/proc Virtual FS', 'C++ Parser Engine', 'Monitor Output'],
-    tech: ['C++', 'Linux', '/proc FS', 'OS Internals'],
+    highlight: 'Hands-on Linux kernel-to-userspace systems programming.',
+    architecture: ['Kernel Tables', '/proc FS', 'C++ Parser', 'Monitor View'],
+    tech: ['C++', 'Linux', '/proc FS'],
+    github: 'https://github.com/Whoisakshit/Process-Monitor',
     accent: 'cyan',
     visualType: 'proc',
   },
   {
     id: 'route-optimizer',
-    number: '06',
+    number: '08',
     title: 'Route Optimizer',
-    tagline: 'Graph Pathfinding & Algorithm Visualizer',
+    tagline: 'Shortest-Path Graph Visualizer',
     category: 'Systems & Algos',
     status: 'Open Source',
     period: '2024',
     featured: false,
     description:
-      'Interactive route optimization tool implementing and comparing Dijkstra, Bellman-Ford, and A* search on weighted graphs.',
+      'Interactive pathfinding app comparing Dijkstra, Bellman-Ford, and A* search on weighted graphs.',
     longDescription:
-      'Combines C++ algorithmic foundations with an interactive web UI to compute, visualize, and compare shortest-path routing strategies across networks using Dijkstra, Bellman-Ford, and A* Search.',
+      'Combines graph algorithm fundamentals with a responsive browser UI for computing and visualizing efficient routes.',
     features: [
-      'Shortest-path computation across weighted graphs',
-      "Side-by-side comparison of Dijkstra's, Bellman-Ford, and A*",
-      'Responsive interactive visualization interface',
+      "Compares Dijkstra's, Bellman-Ford, and A* Search",
+      'Interactive, responsive route visualization UI',
     ],
-    highlight: 'Bridges classic graph theory with a clean, visual browser experience.',
-    architecture: ['Graph & Edge Weights', 'Dijkstra / Bellman-Ford / A*', 'Optimal Path Solver', 'Interactive Canvas UI'],
-    tech: ['C++', 'HTML5', 'CSS3', 'JavaScript', 'A*', 'Dijkstra'],
+    highlight: 'Classic graph theory brought to life in the browser.',
+    architecture: ['Weighted Graph', 'Path Solver', 'Route Comparison', 'Canvas UI'],
+    tech: ['JavaScript', 'C++', 'HTML/CSS', 'A*'],
     github: 'https://github.com/Whoisakshit/route-optimizer',
     accent: 'emerald',
     visualType: 'route',
@@ -345,53 +327,35 @@ export const SKILL_CATEGORIES = [
   'All',
   'Languages',
   'Cybersecurity',
-  'AI & Backend',
-  'Cloud & DevOps',
-  'Tools',
+  'AI & Web',
+  'Cloud & Tools',
 ] as const
 
 export type SkillCategory = (typeof SKILL_CATEGORIES)[number]
 
 export const SKILLS: SkillItem[] = [
-  // Languages
-  { name: 'Python', category: 'Languages', icon: 'PY', highlight: true, projectLink: 'auralis' },
-  { name: 'C++', category: 'Languages', icon: 'C+', highlight: true, projectLink: 'process-monitor' },
+  { name: 'Python', category: 'Languages', icon: 'PY', highlight: true, projectLink: 'agentbastion' },
+  { name: 'C++', category: 'Languages', icon: 'C+', projectLink: 'process-monitor' },
   { name: 'JavaScript', category: 'Languages', icon: 'JS', projectLink: 'route-optimizer' },
-  { name: 'Java', category: 'Languages', icon: 'JV' },
   { name: 'SQL', category: 'Languages', icon: 'SQ', projectLink: 'campusone' },
   { name: 'Go', category: 'Languages', icon: 'GO', projectLink: 'pentagi' },
 
-  // Cybersecurity
   { name: 'Penetration Testing', category: 'Cybersecurity', icon: 'PT', highlight: true, projectLink: 'pentagi' },
-  { name: 'Web App Security', category: 'Cybersecurity', icon: 'WA', highlight: true },
-  { name: 'OWASP (XSS/SQLi/CSRF)', category: 'Cybersecurity', icon: 'OW' },
   { name: 'Network Security', category: 'Cybersecurity', icon: 'NS' },
   { name: 'Linux Hardening', category: 'Cybersecurity', icon: 'LH', projectLink: 'process-monitor' },
-  { name: 'Vulnerability Assessment', category: 'Cybersecurity', icon: 'VA', projectLink: 'pentagi' },
+  { name: 'MCP Security', category: 'Cybersecurity', icon: 'MC', highlight: true, projectLink: 'agentbastion' },
   { name: 'CTF Challenges', category: 'Cybersecurity', icon: 'CF', highlight: true, projectLink: 'ctf-solver' },
 
-  // AI & Backend
-  { name: 'FastAPI', category: 'AI & Backend', icon: 'FA', projectLink: 'auralis' },
-  { name: 'Wav2Vec2', category: 'AI & Backend', icon: 'W2', highlight: true, projectLink: 'auralis' },
-  { name: 'Multi-Agent LLMs', category: 'AI & Backend', icon: 'AI', highlight: true, projectLink: 'ctf-solver' },
-  { name: 'React.js', category: 'AI & Backend', icon: 'RX', projectLink: 'campusone' },
-  { name: 'Flask', category: 'AI & Backend', icon: 'FL', projectLink: 'campusone' },
-  { name: 'Node.js', category: 'AI & Backend', icon: 'ND' },
-  { name: 'REST APIs', category: 'AI & Backend', icon: 'AP' },
-  { name: 'MySQL', category: 'AI & Backend', icon: 'MY', projectLink: 'campusone' },
-  { name: 'MongoDB', category: 'AI & Backend', icon: 'MG', projectLink: 'auralis' },
+  { name: 'React.js', category: 'AI & Web', icon: 'RX', projectLink: 'campusone' },
+  { name: 'FastAPI', category: 'AI & Web', icon: 'FA', highlight: true, projectLink: 'auralis' },
+  { name: 'Flask', category: 'AI & Web', icon: 'FL', projectLink: 'campusone' },
+  { name: 'ONNX / Audio ML', category: 'AI & Web', icon: 'OX', highlight: true, projectLink: 'auralis' },
+  { name: 'MySQL', category: 'AI & Web', icon: 'MY', projectLink: 'campusone' },
+  { name: 'SQLite', category: 'AI & Web', icon: 'SL', projectLink: 'agentbastion' },
+  { name: 'MongoDB', category: 'AI & Web', icon: 'MG' },
 
-  // Cloud & DevOps
-  { name: 'AWS (Cloud Practitioner)', category: 'Cloud & DevOps', icon: 'AW', highlight: true },
-  { name: 'Docker', category: 'Cloud & DevOps', icon: 'DK', highlight: true, projectLink: 'ctf-solver' },
-  { name: 'Linux', category: 'Cloud & DevOps', icon: 'LX', projectLink: 'process-monitor' },
-  { name: 'Git & GitHub', category: 'Cloud & DevOps', icon: 'GT' },
-
-  // Tools
-  { name: 'Kali Linux', category: 'Tools', icon: 'KL', highlight: true, projectLink: 'pentagi' },
-  { name: 'Burp Suite', category: 'Tools', icon: 'BP' },
-  { name: 'Nmap', category: 'Tools', icon: 'NM' },
-  { name: 'Wireshark', category: 'Tools', icon: 'WS' },
-  { name: 'Gobuster', category: 'Tools', icon: 'GB' },
-  { name: 'VMware', category: 'Tools', icon: 'VM' },
+  { name: 'AWS (CCP)', category: 'Cloud & Tools', icon: 'AW', highlight: true },
+  { name: 'Docker', category: 'Cloud & Tools', icon: 'DK', highlight: true, projectLink: 'ctf-solver' },
+  { name: 'Linux / Kali', category: 'Cloud & Tools', icon: 'LX', projectLink: 'pentagi' },
+  { name: 'Git & GitHub', category: 'Cloud & Tools', icon: 'GT' },
 ]

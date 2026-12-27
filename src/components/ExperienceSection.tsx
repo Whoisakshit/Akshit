@@ -1,209 +1,111 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import {
-  Award,
-  ChevronDown,
-  Cpu,
-  ExternalLink,
-  Shield,
-  Terminal,
-  Trophy,
-  Cloud,
-} from 'lucide-react'
+import { Cloud, GraduationCap, Shield, Trophy } from 'lucide-react'
 import { EXPERIENCE_ITEMS, PROFILE } from '../data/profile'
 import { Reveal } from './Reveal'
 
 export function ExperienceSection() {
-  const [openId, setOpenId] = useState<string>(EXPERIENCE_ITEMS[0].id)
-
-  const iconFor = (kind: string) => {
-    if (kind === 'leadership') return <Shield className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-    if (kind === 'ai') return <Terminal className="h-4 w-4" style={{ color: 'var(--cyan)' }} />
-    if (kind === 'research') return <Cpu className="h-4 w-4" style={{ color: '#c084fc' }} />
-    return <Award className="h-4 w-4" style={{ color: 'var(--emerald)' }} />
-  }
+  const exp = EXPERIENCE_ITEMS[0]
 
   return (
-    <section id="experience" className="full-bleed-rule scroll-mt-14 px-5 py-14 sm:px-8">
+    <section id="experience" className="full-bleed-rule scroll-mt-16 px-5 py-10 sm:px-8">
       <Reveal>
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <p className="mb-1 font-mono-code text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--accent)' }}>
-              01 // Experience &amp; Proof
-            </p>
-            <h2 className="font-serif-display text-[36px] leading-none sm:text-[42px]" style={{ color: 'var(--ink)' }}>
-              Experience
-            </h2>
-          </div>
-          <span className="font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-            click row to expand
-          </span>
+        <div className="mb-5 flex items-end justify-between gap-4">
+          <h2 className="font-serif-display text-[34px] leading-none sm:text-[40px]" style={{ color: 'var(--ink)' }}>
+            Experience &amp; Honors
+          </h2>
         </div>
       </Reveal>
 
-      {/* Desktop 2-column split: Experience Accordion + Verified Credentials */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.55fr_1fr] lg:items-start">
-      {/* Accordion Rows */}
-      <Reveal delay={0.05}>
-        <div className="overflow-hidden rounded-xl border backdrop-blur-md" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
-          {EXPERIENCE_ITEMS.map((item, idx) => {
-            const isOpen = openId === item.id
-            return (
-              <div
-                key={item.id}
-                className={idx !== 0 ? 'border-t' : ''}
-                style={{ borderColor: 'var(--border)' }}
-              >
-                <button
-                  onClick={() => setOpenId(isOpen ? '' : item.id)}
-                  className="group flex w-full items-start gap-3.5 px-4 py-4 text-left transition-colors sm:px-5"
-                  style={{
-                    backgroundColor: isOpen ? 'var(--surface-elevated)' : 'transparent',
-                  }}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.35fr_1fr] lg:items-stretch">
+        {/* Left: Role + Education */}
+        <Reveal delay={0.04} className="flex flex-col gap-3">
+          <div
+            className="flex-1 rounded-xl border p-5 backdrop-blur-md"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+          >
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="flex items-center gap-3">
+                <div
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border"
+                  style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-soft)' }}
                 >
-                  <div
-                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-transform duration-200 group-hover:scale-105"
-                    style={{
-                      borderColor: 'var(--border-strong)',
-                      backgroundColor: 'var(--bg)',
-                    }}
-                  >
-                    {iconFor(item.kind)}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                      <span className="font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                        {item.org}
-                      </span>
-                      <span
-                        className="rounded px-1.5 py-0.5 font-mono-code text-[10px]"
-                        style={{
-                          backgroundColor: isOpen ? 'var(--accent-soft)' : 'var(--surface-elevated)',
-                          color: isOpen ? 'var(--accent)' : 'var(--ink-secondary)',
-                        }}
-                      >
-                        {item.tag}
-                      </span>
-                      <span className="font-mono-code text-[10px]" style={{ color: 'var(--ink-muted)' }}>
-                        {item.period}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[14.5px] font-medium leading-snug sm:text-[15px]" style={{ color: 'var(--ink)' }}>
-                      {item.headline}
-                    </p>
-                  </div>
-
-                  <ChevronDown
-                    className={`mt-1 h-4 w-4 shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                    style={{ color: isOpen ? 'var(--accent)' : 'var(--ink-muted)' }}
-                  />
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div
-                        className="border-t px-4 pb-5 pt-3.5 sm:px-5 sm:pl-16"
-                        style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-elevated)' }}
-                      >
-                        <p className="text-[13.5px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                          {item.summary}
-                        </p>
-
-                        <ul className="mt-3 space-y-1.5">
-                          {item.highlights.map((bullet, bi) => (
-                            <li
-                              key={bi}
-                              className="flex items-start gap-2 text-[13px] leading-relaxed"
-                              style={{ color: 'var(--ink-secondary)' }}
-                            >
-                              <span className="mt-2 h-1 w-1 shrink-0 rounded-full" style={{ backgroundColor: 'var(--cyan)' }} />
-                              <span>{bullet}</span>
-                            </li>
-                          ))}
-                        </ul>
-
-                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                          <div className="flex flex-wrap gap-1.5">
-                            {item.tech.map((t) => (
-                              <span
-                                key={t}
-                                className="rounded-md border px-2 py-0.5 font-mono-code text-[10.5px]"
-                                style={{
-                                  borderColor: 'var(--border)',
-                                  backgroundColor: 'var(--bg)',
-                                  color: 'var(--ink-secondary)',
-                                }}
-                              >
-                                {t}
-                              </span>
-                            ))}
-                          </div>
-
-                          {item.link && (
-                            <a
-                              href={item.link.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 font-mono-code text-[11px] underline underline-offset-4 transition-colors hover:opacity-80"
-                              style={{ color: 'var(--cyan)' }}
-                            >
-                              {item.link.label}
-                              <ExternalLink className="h-3 w-3" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                  <Shield className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+                </div>
+                <div>
+                  <h3 className="text-[15px] font-semibold leading-tight" style={{ color: 'var(--ink)' }}>
+                    {exp.role}
+                  </h3>
+                  <p className="font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                    {exp.org} · {exp.location}
+                  </p>
+                </div>
               </div>
-            )
-          })}
-        </div>
-      </Reveal>
+              <span
+                className="rounded-full border px-2.5 py-0.5 font-mono-code text-[10px]"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)', color: 'var(--cyan)' }}
+              >
+                {exp.period}
+              </span>
+            </div>
 
-      {/* Verified Certifications & Achievements */}
-      <Reveal delay={0.1}>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <ul className="mt-3.5 space-y-1.5">
+              {exp.bullets.map((b, i) => (
+                <li key={i} className="flex items-start gap-2 text-[13px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full" style={{ backgroundColor: 'var(--cyan)' }} />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border px-5 py-3.5 backdrop-blur-md"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+          >
+            <div className="flex items-center gap-3">
+              <GraduationCap className="h-4 w-4 shrink-0" style={{ color: 'var(--cyan)' }} />
+              <div>
+                <p className="text-[13.5px] font-semibold" style={{ color: 'var(--ink)' }}>
+                  {PROFILE.education.degree}
+                </p>
+                <p className="font-mono-code text-[10.5px]" style={{ color: 'var(--ink-muted)' }}>
+                  {PROFILE.education.institution} · {PROFILE.education.period}
+                </p>
+              </div>
+            </div>
+            <span className="font-mono-code text-[12px] font-semibold" style={{ color: 'var(--accent)' }}>
+              CGPA {PROFILE.education.cgpa}
+            </span>
+          </div>
+        </Reveal>
+
+        {/* Right: Verified Certifications & Awards */}
+        <Reveal delay={0.08} className="flex flex-col gap-3">
           {PROFILE.certifications.map((cert, i) => (
             <div
               key={cert.title}
-              className="group relative overflow-hidden rounded-xl border p-4 backdrop-blur-md transition-colors hover:border-[var(--accent)]"
-              style={{
-                borderColor: 'var(--border)',
-                backgroundColor: 'var(--surface)',
-              }}
+              className="flex-1 rounded-xl border p-4 backdrop-blur-md transition-colors hover:border-[var(--accent)]"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border"
                     style={{
                       borderColor: 'var(--border-strong)',
-                      backgroundColor: i === 0 ? 'var(--cyan-soft)' : 'var(--accent-soft)',
+                      backgroundColor: i === 0 ? 'var(--accent-soft)' : 'var(--cyan-soft)',
                     }}
                   >
                     {i === 0 ? (
-                      <Cloud className="h-4 w-4" style={{ color: 'var(--cyan)' }} />
-                    ) : (
                       <Trophy className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+                    ) : (
+                      <Cloud className="h-4 w-4" style={{ color: 'var(--cyan)' }} />
                     )}
                   </div>
                   <div>
                     <h3 className="text-[13.5px] font-semibold leading-tight" style={{ color: 'var(--ink)' }}>
                       {cert.title}
                     </h3>
-                    <p className="font-mono-code text-[10.5px]" style={{ color: 'var(--ink-muted)' }}>
+                    <p className="font-mono-code text-[10px]" style={{ color: 'var(--ink-muted)' }}>
                       {cert.issuer}
                     </p>
                   </div>
@@ -211,20 +113,19 @@ export function ExperienceSection() {
                 <span
                   className="shrink-0 rounded-full px-2 py-0.5 font-mono-code text-[9.5px]"
                   style={{
-                    backgroundColor: i === 0 ? 'var(--emerald-soft)' : 'var(--accent-soft)',
-                    color: i === 0 ? 'var(--emerald)' : 'var(--accent)',
+                    backgroundColor: i === 0 ? 'var(--accent-soft)' : 'var(--emerald-soft)',
+                    color: i === 0 ? 'var(--accent)' : 'var(--emerald)',
                   }}
                 >
                   {cert.badge}
                 </span>
               </div>
-              <p className="mt-2.5 text-[12.5px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+              <p className="mt-2 text-[12.5px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                 {cert.detail}
               </p>
             </div>
           ))}
-        </div>
-      </Reveal>
+        </Reveal>
       </div>
     </section>
   )

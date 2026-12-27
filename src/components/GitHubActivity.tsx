@@ -100,15 +100,18 @@ export function GitHubActivity() {
       if (reposRes.status === 'fulfilled' && reposRes.value.ok) {
         const repoList: GitHubRepo[] = await reposRes.value.json()
         if (Array.isArray(repoList)) {
-          const stars = repoList.reduce((acc, r) => acc + (r.stargazers_count || 0), 0)
+          const visibleRepos = repoList.filter(
+            (r) => !r.name.toLowerCase().includes('aeora'),
+          )
+          const stars = visibleRepos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0)
           setTotalStars(stars)
-          const sorted = [...repoList]
+          const sorted = [...visibleRepos]
             .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime())
             .slice(0, 6)
           setRepos(sorted)
 
           const langCounts: Record<string, number> = {}
-          repoList.forEach((r) => {
+          visibleRepos.forEach((r) => {
             if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1
           })
           setTopLangs(
@@ -170,10 +173,7 @@ export function GitHubActivity() {
       <Reveal>
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="mb-1 font-mono-code text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--cyan)' }}>
-              05 // Open Source Pulse
-            </p>
-            <h2 className="font-serif-display text-[36px] leading-none sm:text-[42px]" style={{ color: 'var(--ink)' }}>
+            <h2 className="font-serif-display text-[34px] leading-none sm:text-[40px]" style={{ color: 'var(--ink)' }}>
               GitHub Activity
             </h2>
           </div>
